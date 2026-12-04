@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacketLab</title>
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M7 21l6-10h4l-6 10z' fill='%23f0b429'/%3E%3Cpath d='M15 21l6-10h4l-6 10z' fill='%234cc38a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span>PacketLab</span>
+    <span class="tag">bytes in, story out</span>
+  </div>
+  <div class="top-actions">
+    <label class="sr-only" for="scenario">Scenario</label>
+    <select id="scenario" class="select"></select>
+    <a id="pcap" class="btn ghost" href="#" download>Download .pcap</a>
+  </div>
+</header>
+
+<main id="main" class="layout" tabindex="-1">
+  <aside class="side">
+    <h2 class="side-title">Scenarios</h2>
+    <nav id="scenario-list" class="scenario-list" aria-label="Scenarios"></nav>
+    <section class="hints" aria-labelledby="hints-title">
+      <h2 id="hints-title" class="side-title">Things to notice</h2>
+      <ul id="hints" class="hint-list"></ul>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <header class="stage-head">
+      <h1 id="title">Loading</h1>
+      <p id="summary" class="summary"></p>
+    </header>
+
+    <div class="diagram" id="diagram">
+      <svg id="ladder" role="img" aria-label="Frame exchange diagram"></svg>
+    </div>
+
+    <div class="transport" role="group" aria-label="Playback">
+      <button class="btn" id="prev" type="button">Previous</button>
+      <button class="btn primary" id="play" type="button" aria-pressed="false">Play</button>
+      <button class="btn" id="next" type="button">Next</button>
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <span class="size" id="size"></span>
+    </div>
+
+    <div class="detail">
+      <section class="panel" aria-labelledby="bytes-title">
+        <h2 id="bytes-title" class="panel-title">Bytes
+          <span id="hex-hint" class="panel-note"></span>
+          <span id="legend" class="legend" aria-hidden="true"></span>
+        </h2>
+        <div id="hex" class="hex" role="table" aria-label="Frame bytes"></div>
+      </section>
+      <section class="panel" aria-labelledby="fields-title">
+        <h2 id="fields-title" class="panel-title">Fields</h2>
+        <div id="tree" class="tree"></div>
+      </section>
+    </div>
+
+    <section class="panel note" aria-live="polite">
+      <h2 id="step-label" class="note-title"></h2>
+      <p id="step-note" class="note-body"></p>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Everything here is encoded by hand and parsed back from the same bytes.</span>
+  <span class="mono" id="version"></span>
+</footer>
+</body>
+</html>
