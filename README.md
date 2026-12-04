@@ -41,6 +41,9 @@ $ packetlab pcap arp -o arp.pcap    # open in Wireshark
 * **Honest scope.** Frames are Ethernet II as captured on Linux and Windows
   (no FCS). Anything the tool cannot show is stated in the notes.
 
+The field layouts, checksum procedure and pcap format are summarised in
+[docs/PROTOCOLS.md](docs/PROTOCOLS.md).
+
 ## Status
 
 Milestones 1-3 are done: the protocol core, the viewer (ladder diagram,
