@@ -43,6 +43,8 @@ OPTION_NAMES = {
     6: "Domain name server",
     12: "Host name",
     15: "Domain name",
+    26: "Interface MTU",
+    28: "Broadcast address",
     50: "Requested IP address",
     51: "IP address lease time",
     53: "DHCP message type",
@@ -50,6 +52,8 @@ OPTION_NAMES = {
     55: "Parameter request list",
     56: "Message",
     57: "Maximum DHCP message size",
+    58: "Renewal time (T1)",
+    59: "Rebinding time (T2)",
     60: "Vendor class identifier",
     61: "Client identifier",
     255: "End",
@@ -96,11 +100,7 @@ def build(
 def _option_value(code: int, data: bytes) -> str:
     if code == 53 and len(data) == 1:
         return MSG_TYPES.get(data[0], f"unknown ({data[0]})")
-    if code == 50 and len(data) == 4:
-        return ipv4_str(data)
-    if code == 54 and len(data) == 4:
-        return ipv4_str(data)
-    if code == 1 and len(data) == 4:
+    if code in (50, 54, 1, 28) and len(data) == 4:
         return ipv4_str(data)
     if code in (3, 6) and len(data) % 4 == 0:
         return ", ".join(ipv4_str(data[i:i + 4]) for i in range(0, len(data), 4))
@@ -109,9 +109,14 @@ def _option_value(code: int, data: bytes) -> str:
         if secs == 0xFFFFFFFF:
             return "infinite"
         return f"{secs} s ({secs // 3600} h)"
+    if code in (58, 59) and len(data) == 4:
+        secs = struct.unpack("!I", data)[0]
+        return f"{secs} s ({secs // 3600} h {secs % 3600 // 60} min)"
+    if code == 26 and len(data) == 2:
+        return f"{struct.unpack('!H', data)[0]} bytes"
     if code == 55:
         return ", ".join(OPTION_NAMES.get(b, str(b)) for b in data)
-    if code in (12, 56, 60):
+    if code in (12, 15, 56, 60):
         return data.decode("ascii", "replace")
     if code == 57 and len(data) == 2:
         return f"{struct.unpack('!H', data)[0]} bytes"

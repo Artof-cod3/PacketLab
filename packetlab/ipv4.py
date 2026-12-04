@@ -96,5 +96,7 @@ def decode(data: bytes, base: int = 0) -> tuple[Layer, dict, bytes, int]:
         "protocol": proto,
         "total_length": total,
         "header_length": ihl,
+        "flags": flags,
+        "frag_offset": frag,
     }
     return layer, info, payload, base + ihl

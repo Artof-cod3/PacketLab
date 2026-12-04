@@ -52,10 +52,16 @@ def build_options(entries: list[tuple[int, bytes]]) -> bytes:
     """Encode (kind, data) pairs, padding with NOPs to a 4-byte boundary.
 
     The length byte counts the kind and the length itself, so a two-byte MSS
-    option is written as 02 04 <mss16>.
+    option is written as 02 04 <mss16>. A no-operation is a single 0x01 byte:
+    express it as (OPT_NOP, b"") and use it to align the option after it.
     """
     out = bytearray()
     for kind, data in entries:
+        if kind == OPT_NOP:
+            if data:
+                raise ValueError("a NOP option carries no data")
+            out += b"\x01"
+            continue
         out += struct.pack("!BB", kind, len(data) + 2) + data
     out += b"\x01" * (-len(out) % 4)
     return bytes(out)

@@ -15,11 +15,11 @@ a field that is not really in the packet.
 | id | What it walks you through |
 |---|---|
 | `arp` | broadcast request, unicast reply, why the frame is 60 bytes |
-| `dhcp` *(planned)* | DORA, option encoding, why the client broadcasts |
-| `tcp-handshake` *(planned)* | SYN, SYN-ACK, ACK, MSS and window scaling |
-| `tcp-teardown` *(planned)* | FIN/ACK, half-close, TIME_WAIT |
-| `nat` *(planned)* | what a NAT rewrites and what it must remember |
-| `fragmentation` *(planned)* | MF/DF, offsets, why one lost fragment loses the datagram |
+| `dhcp` | DORA, option encoding, why the client broadcasts |
+| `tcp-handshake` | SYN, SYN-ACK, ACK, MSS and window scaling |
+| `tcp-teardown` | FIN/ACK, half-close, TIME_WAIT |
+| `nat` | what a NAT rewrites and what it must remember |
+| `fragmentation` | MF/DF, offsets, why one lost fragment loses the datagram |
 
 ## Quick start
 
@@ -43,7 +43,7 @@ $ packetlab pcap arp -o arp.pcap    # open in Wireshark
 
 ## Status
 
-Milestone 1 (protocol core, pcap, ARP scenario, CLI) and milestone 2 (the
-viewer: ladder diagram, hexdump, field tree, scrubber) are done. Next: the
-DHCP, TCP, NAT and fragmentation scenarios, then annotated walkthroughs in
-`docs/`.
+Milestones 1-3 are done: the protocol core, the viewer (ladder diagram,
+hexdump, field tree, scrubber) and all six scenarios. Next: annotated
+walkthroughs in `docs/`, then perhaps a packet-crafting mode where you edit a
+field and watch every affected checksum change.

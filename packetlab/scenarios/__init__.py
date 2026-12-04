@@ -4,9 +4,18 @@ so `packetlab list` and the viewer always agree on the set."""
 from __future__ import annotations
 
 from ..scenario import Scenario
-from . import arp
+from . import arp, dhcp, fragmentation, nat, tcp
 
-SCENARIOS: dict[str, Scenario] = {s.id: s for s in (arp.SCENARIO,)}
+SCENARIOS: dict[str, Scenario] = {
+    s.id: s for s in (
+        arp.SCENARIO,
+        dhcp.SCENARIO,
+        tcp.SCENARIO,
+        tcp.TEARDOWN,
+        nat.SCENARIO,
+        fragmentation.SCENARIO,
+    )
+}
 
 
 def get(scenario_id: str) -> Scenario:

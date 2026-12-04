@@ -53,6 +53,13 @@ class TcpTest(unittest.TestCase):
         self.assertEqual(len(self.OPTIONS) % 4, 0)
         self.assertEqual(len(self.OPTIONS), 20)
 
+    def test_nop_is_a_single_byte(self):
+        encoded = tcp.build_options([(tcp.OPT_NOP, b""), (tcp.OPT_MSS, b"\x05\xb4")])
+        self.assertEqual(encoded[:5], b"\x01\x02\x04\x05\xb4")
+        self.assertEqual(len(encoded) % 4, 0)
+        with self.assertRaises(ValueError):
+            tcp.build_options([(tcp.OPT_NOP, b"\x00")])
+
     def test_unpadded_options_are_rejected(self):
         with self.assertRaises(ValueError):
             tcp.build(1, 2, 0, 0, tcp.SYN, options=b"\x02\x02\x05")

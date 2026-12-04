@@ -30,7 +30,15 @@ def decode(raw: bytes) -> list[Layer]:
         end = inner_off + len(inner)
         proto = info["protocol"]
 
-        if proto == ipv4.TCP:
+        fragmented = info["frag_offset"] > 0 or bool(info["flags"] & ipv4.FLAG_MF)
+        if fragmented:
+            ip_layer.note = (
+                "This is one fragment, not a whole datagram. Only the first fragment "
+                "contains a transport header, and no fragment is interpreted until the "
+                "destination reassembles all of them by identification number."
+            )
+
+        elif proto == ipv4.TCP:
             tcp_layer, tcp_payload, tcp_off = tcp.decode(
                 inner, info["src"], info["dst"], base=inner_off)
             layers.append(tcp_layer)
