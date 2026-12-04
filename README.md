@@ -2,6 +2,8 @@
 
 Build packets byte by byte, then watch them cross a wire.
 
+![The PacketLab viewer showing the ARP exchange](docs/preview.png)
+
 PacketLab is a learning tool, not a networking library. Every frame in every
 scenario is encoded from a field tree by hand - no Scapy, no libpcap bindings -
 and then parsed back from the raw bytes. The hexdump, the field inspector and
