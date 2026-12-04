@@ -1,0 +1,33 @@
+[project]
+name = "packetlab"
+version = "0.1.0"
+description = "Build packets byte by byte, then watch them cross a wire"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["networking", "pcap", "arp", "dhcp", "tcp", "education"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Education",
+  "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.scripts]
+packetlab = "packetlab.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Artof-cod3/PacketLab"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["packetlab*"]
+
+[tool.setuptools.package-data]
+packetlab = ["dashboard/static/*"]
